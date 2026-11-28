@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\pdf_image_generator\pdf_image_generator.csproj" />
+    <ProjectReference Include="..\..\src\pdf_image_generator.core\pdf_image_generator.core.csproj" />
   </ItemGroup>
 
 </Project>

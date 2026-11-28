@@ -1,6 +1,6 @@
 ﻿namespace pdf_image_generator.tests;
 
-public class UnitTest1
+public class CheckupTest
 {
     [Fact]
     public void Test1()

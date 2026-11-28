@@ -11,4 +11,8 @@
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\pdf_image_generator.core\pdf_image_generator.core.csproj" />
+  </ItemGroup>
+
 </Project>
