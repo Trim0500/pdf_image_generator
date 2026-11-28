@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\pdf_image_generator.core\pdf_image_generator.core.csproj" />
+    <ProjectReference Include="..\pdf_image_generator.contracts\pdf_image_generator.contracts.csproj" />
   </ItemGroup>
 
 </Project>
