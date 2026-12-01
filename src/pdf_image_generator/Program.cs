@@ -1,6 +1,8 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using pdf_image_generator.application.configuration;
+using pdf_image_generator.contracts.interfaces.services;
+using pdf_image_generator.infrastructure.configuration;
 
 var builder = Host.CreateApplicationBuilder(args);
 InfrastructureConfig.ConfigureTelemetry(builder.Services);
