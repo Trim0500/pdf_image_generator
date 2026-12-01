@@ -1,7 +1,8 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/pdf_image_generator.application/pdf_image_generator.application.csproj" />
     <Project Path="src/pdf_image_generator.contracts/pdf_image_generator.contracts.csproj" />
-    <Project Path="src/pdf_image_generator.core/pdf_image_generator.core.csproj" />
+    <Project Path="src/pdf_image_generator.infrastructure/pdf_image_generator.infrastructure.csproj" />
     <Project Path="src/pdf_image_generator/pdf_image_generator.csproj" />
   </Folder>
   <Folder Name="/tests/">
