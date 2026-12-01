@@ -1,22 +1,23 @@
-﻿using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Logging.Testing;
-using Moq;
+﻿using Moq;
+using pdf_image_generator.application.services;
+using pdf_image_generator.contracts.dtos;
 
-namespace pdf_image_generator.tests;
+namespace pdf_image_generator.application.tests;
 
 public class CheckupTest : IAsyncLifetime
 {
-    private FakeLogger<ConsoleHealthCheckService>? _fakeLogger;
+    private Mock<ILoggerService>? _mockLoggerService;
 
     public async Task InitializeAsync()
     {
-        _fakeLogger = new FakeLogger<ConsoleHealthCheckService>();
+        _mockLoggerService = new Mock<ILoggerService>();
     }
 
     [Fact]
     public async Task TestCheckupAsync_MainExecutionPath_ShouldCompleteAndLog()
     {
         // Arrange/Given
+        _mockLoggerService?.Setup(logger => logger.LogInfo(CreateLoggerDTOMatchDelegate()));
         
         // Act/When
         var sut = CreateSUT();
@@ -25,16 +26,20 @@ public class CheckupTest : IAsyncLifetime
         // Assert/Then
         Assert.True(result);
 
-        var logEntries = _fakeLogger?.Collector.GetSnapshot();
-        Assert.NotNull(logEntries);
-        Assert.True(1 <= logEntries.Count);
-        Assert.True(logEntries.All(entry => entry.Level == LogLevel.Trace));
+        _mockLoggerService?.Verify(logger => logger.LogInfo(CreateLoggerDTOMatchDelegate()), Times.AtLeastOnce);
     }
 
     public async Task DisposeAsync() { }
 
+    private LoggerDTO CreateLoggerDTOMatchDelegate()
+    {
+        return It.Is<LoggerDTO>(dto => "HealthCheck" == dto.RootCaller
+                                        && nameof(ConsoleHealthCheckService) == dto.ClassName
+                                        && nameof(ConsoleHealthCheckService.CheckupAsync) == dto.MethodName);
+    }
+
     private ConsoleHealthCheckService CreateSUT()
     {
-        return new ConsoleHealthCheckService(_fakeLogger ?? throw new InvalidOperationException("Mock logger is not initialized."));
+        return new ConsoleHealthCheckService(_mockLoggerService?.Object ?? throw new InvalidOperationException("Mock logger is not initialized."));
     }
 }
