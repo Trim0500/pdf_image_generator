@@ -8,7 +8,9 @@ builder.Services.AddLogging(config =>
     config.AddConsole();
     config.SetMinimumLevel(LogLevel.Trace);
 });
-builder.Services.AddTransient<IHealthCheckService, ConsoleHealthCheckService>();
+
+ApplicationServicesConfig.ConfigureServices(builder.Services);
+
 using IHost host = builder.Build();
 using IServiceScope serviceScope = host.Services.CreateScope();
 IServiceProvider provider = serviceScope.ServiceProvider;
