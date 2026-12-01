@@ -12,8 +12,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\pdf_image_generator.core\pdf_image_generator.core.csproj" />
-    <ProjectReference Include="..\pdf_image_generator.contracts\pdf_image_generator.contracts.csproj" />
+    <ProjectReference Include="..\pdf_image_generator.application\pdf_image_generator.application.csproj" />
+    <ProjectReference Include="..\pdf_image_generator.infrastructure\pdf_image_generator.infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
