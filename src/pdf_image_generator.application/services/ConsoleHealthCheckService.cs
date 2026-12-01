@@ -1,11 +1,12 @@
-using Microsoft.Extensions.Logging;
 using pdf_image_generator.contracts.dtos;
+
+namespace pdf_image_generator.application.services;
 
 public class ConsoleHealthCheckService : IHealthCheckService
 {
-    private readonly ILogger<ConsoleHealthCheckService> _logger;
+    private readonly ILoggerService _logger;
 
-    public ConsoleHealthCheckService(ILogger<ConsoleHealthCheckService> logger)
+    public ConsoleHealthCheckService(ILoggerService logger)
     {
         _logger = logger;
     }
@@ -22,14 +23,14 @@ public class ConsoleHealthCheckService : IHealthCheckService
         };
         
         loggerDTO.Message = "Performing health check...";
-        _logger.LogTrace(loggerDTO.ToString(), loggerDTO.Args);
+        _logger.LogInfo(loggerDTO);
 
         await Task.Delay(100);
 
         Console.WriteLine("Health check completed successfully!");
 
         loggerDTO.Message = "Health check completed successfully!";
-        _logger.LogTrace(loggerDTO.ToString(), loggerDTO.Args);
+        _logger.LogInfo(loggerDTO);
         
         return true;
     }

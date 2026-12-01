@@ -1,15 +1,10 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
+using pdf_image_generator.application.configuration;
 
 var builder = Host.CreateApplicationBuilder(args);
-builder.Services.AddLogging(config =>
-{
-    config.AddConsole();
-    config.SetMinimumLevel(LogLevel.Trace);
-});
-
-ApplicationServicesConfig.ConfigureServices(builder.Services);
+InfrastructureConfig.ConfigureTelemetry(builder.Services);
+ApplicationConfig.ConfigureServices(builder.Services);
 
 using IHost host = builder.Build();
 using IServiceScope serviceScope = host.Services.CreateScope();
