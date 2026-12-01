@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using pdf_image_generator.contracts.dtos;
+using pdf_image_generator.contracts.interfaces.telemetry;
 
 namespace pdf_image_generator.infrastructure.telemetry;
 
